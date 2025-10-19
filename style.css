@@ -1,0 +1,340 @@
+/* Thiết lập chung */
+:root {
+  --primary-color: #ff66b2; /* Hồng ngọt ngào */
+  --secondary-color: #ffd700; /* Vàng kim lấp lánh */
+  --accent-color: #ff8c00; /* Cam điểm nhấn */
+  --text-color-dark: #333; /* Chữ trên nền sáng */
+  --text-color-light: #fff; /* Chữ trên nền tối */
+  --card-bg: rgba(255, 255, 255, 0.95); /* Nền card tin nhắn */
+  --overlay-color: rgba(0, 0, 0, 0.4); /* Lớp phủ nền ảnh */
+}
+
+body {
+  font-family: "Charm", cursive, sans-serif; /* Font chữ chính */
+  margin: 0;
+  padding: 0;
+  color: var(--text-color-dark);
+  background-image: url("./480474878_1329544824977980_3131249132942357435_n.jpg"); /* ẢNH NỀN CHO MẸ */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  display: flex; /* Dùng flex để căn giữa container */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Lớp phủ tối nhẹ trên nền ảnh */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--overlay-color);
+  z-index: -1;
+}
+
+/* HIỆU ỨNG NỀN LẤP LÁNH (SPARKLE BACKGROUND) */
+#sparkle-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2; /* Đảm bảo ở dưới lớp phủ */
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  background-color: var(--secondary-color);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkleFadeInOut 3s infinite ease-in-out;
+}
+
+@keyframes sparkleFadeInOut {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Container chính */
+#container {
+  text-align: center;
+  padding: 35px;
+  background-color: rgba(255, 255, 255, 0.15); /* Hơi trong suốt hơn */
+  border-radius: 25px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5); /* Bóng đổ mạnh hơn */
+  backdrop-filter: blur(10px); /* Blur mạnh hơn */
+  max-width: 90%;
+  width: 700px; /* Rộng hơn một chút */
+  z-index: 1;
+  border: 3px solid var(--primary-color); /* Viền hồng */
+  position: relative; /* Cho các hiệu ứng bên trong */
+}
+
+/* HIỆU ỨNG KHI TRANG HIỆN LÊN */
+.fade-in-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  animation: fadeInScale 1s ease-out forwards;
+}
+@keyframes fadeInScale {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* HEADER */
+header {
+  margin-bottom: 30px;
+  color: var(--text-color-light);
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+#main-title {
+  font-family: "Dancing Script", cursive; /* Font chữ đặc biệt cho tiêu đề */
+  font-size: 4.8em; /* Rất to */
+  color: var(--secondary-color); /* Vàng kim */
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+/* HIỆU ỨNG NHỊP ĐẬP CHO TIÊU ĐỀ */
+.heartbeat-text {
+  animation: heartbeatTitle 2.5s infinite alternate;
+}
+@keyframes heartbeatTitle {
+  0% {
+    transform: scale(1);
+    color: var(--secondary-color);
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+  }
+  100% {
+    transform: scale(1.05);
+    color: var(--primary-color);
+    text-shadow: 0 0 20px var(--secondary-color), 0 0 30px var(--primary-color);
+  }
+}
+
+#subtitle {
+  font-size: 1.9em;
+  font-style: italic;
+  color: var(--light-color);
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* HIỆU ỨNG LẤP LÁNH CHO TEXT */
+.shimmer-text {
+  animation: shimmerEffect 4s infinite alternate;
+}
+@keyframes shimmerEffect {
+  0%,
+  100% {
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.9),
+      0 0 20px rgba(255, 215, 0, 0.7);
+  }
+}
+
+/* Thẻ tin nhắn */
+.message-card {
+  background-color: var(--card-bg);
+  padding: 40px; /* Đệm lớn hơn */
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin-bottom: 35px;
+  border: 5px solid var(--accent-color); /* Viền cam nổi bật */
+}
+
+.profile-image {
+  width: 100%;
+  max-width: 300px; /* Ảnh to hơn */
+  height: 300px;
+  border-radius: 50%;
+  margin-bottom: 30px;
+  object-fit: cover;
+  border: 10px solid var(--primary-color); /* Viền hồng dày hơn */
+  box-shadow: 0 0 30px rgba(255, 102, 178, 0.7), 0 0 50px rgba(255, 215, 0, 0.5); /* Bóng kép */
+  transition: all 0.6s ease-in-out;
+}
+
+/* HIỆU ỨNG PHÁT SÁNG CHO ẢNH */
+.glow-effect:hover {
+  transform: scale(1.08) rotate(3deg); /* Phóng to và xoay nhẹ */
+  box-shadow: 0 0 40px var(--primary-color), 0 0 60px var(--secondary-color),
+    0 0 80px var(--accent-color);
+}
+
+#greeting-text {
+  font-family: "Charm", cursive;
+  font-size: 1.8em; /* To hơn */
+  line-height: 1.6;
+  color: var(--text-color-dark);
+  font-weight: 600;
+  opacity: 0; /* Ẩn ban đầu */
+  animation: fadeInText 1s ease-out 1s forwards; /* Hiện dần sau 1s */
+}
+
+@keyframes fadeInText {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Đồng hồ đếm ngược */
+.countdown-timer {
+  font-family: "Dancing Script", cursive;
+  font-size: 2.5em; /* Rất to */
+  margin-top: 30px;
+  color: var(--accent-color); /* Màu cam */
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Nút tương tác */
+#surprise-button {
+  background-color: var(--primary-color);
+  color: var(--text-color-light);
+  border: none;
+  padding: 20px 40px; /* To hơn */
+  font-size: 1.4em; /* To hơn */
+  border-radius: 40px; /* Bo góc nhiều hơn */
+  cursor: pointer;
+  transition: background-color 0.4s ease, transform 0.3s ease,
+    box-shadow 0.4s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 1px;
+  font-weight: bold;
+  font-family: "Charm", cursive;
+}
+
+#surprise-button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.5); /* Hiệu ứng sáng trắng */
+  border-radius: 50%;
+  transform: scale(0);
+}
+
+#surprise-button:hover:not(:disabled) {
+  background-color: #e60073; /* Hồng đậm hơn */
+  transform: scale(1.1); /* Phóng to rõ hơn */
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+}
+
+#surprise-button:hover:not(:disabled)::before {
+  animation: buttonShine 0.8s forwards;
+}
+
+#surprise-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(70%);
+  opacity: 0.6;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 40px;
+  color: var(--text-color-light);
+  font-size: 1.2em;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+/* KEYFRAMES */
+@keyframes buttonShine {
+  0% {
+    width: 0;
+    height: 0;
+    transform: scale(0) translate(-50%, -50%);
+    opacity: 0.5;
+  }
+  50% {
+    width: 300%;
+    height: 300%;
+    transform: scale(1) translate(-50%, -50%);
+    opacity: 0;
+  }
+  100% {
+    width: 300%;
+    height: 300%;
+    transform: scale(1) translate(-50%, -50%);
+    opacity: 0;
+  }
+}
+
+/* HIỆU ỨNG BỤNG NỔ VÀ TRÁI TIM */
+#burst-effect-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.heart-particle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  transform: rotate(-45deg);
+  opacity: 0;
+  box-shadow: 0 0 10px var(--primary-color);
+}
+.heart-particle::before,
+.heart-particle::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+.heart-particle::before {
+  top: -50%;
+  left: 0;
+}
+.heart-particle::after {
+  left: 50%;
+  top: 0;
+}
+
+@keyframes burstFly {
+  0% {
+    transform: translate(0, 0) rotate(-45deg) scale(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--deg)) scale(1.2);
+    opacity: 0;
+  }
+}
